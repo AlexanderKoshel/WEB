@@ -91,9 +91,9 @@ description: Лабораторная WEB 4, вариант 10. Консольн
 
 ### ФАЙЛ: `src/main/java/restaurant/JpaMain.java`
 
-**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** Выбирает режим, передаёт MySQL DataSource фабрике JPA и запускает консоль. Закрывает фабрику при выходе.
+**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** Выбирает режим, передаёт MySQL DataSource фабрике JPA и запускает консоль. Закрывает фабрику и останавливает фоновый поток драйвера при выходе.
 
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** `MysqlDataSource.setURL()`, `setUser()`, `setPassword()`, JPA `createEntityManagerFactory()` и `getMetamodel()`, Java `Map.of()` и `Logger.log()`.
+**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** `MysqlDataSource.setURL()`, `setUser()`, `setPassword()`, `AbandonedConnectionCleanupThread.checkedShutdown()`, JPA `createEntityManagerFactory()` и `getMetamodel()`, Java `Map.of()` и `Logger.log()`.
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** Получает настройки `DatabaseConfig` и передаёт обоим DAO общую фабрику и выбранную реализацию запросов.
 

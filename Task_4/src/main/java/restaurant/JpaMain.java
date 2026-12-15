@@ -1,5 +1,6 @@
 package restaurant;
 
+import com.mysql.cj.jdbc.AbandonedConnectionCleanupThread;
 import com.mysql.cj.jdbc.MysqlDataSource;
 import jakarta.persistence.Persistence;
 import jakarta.persistence.PersistenceException;
@@ -30,6 +31,7 @@ public final class JpaMain {
         RestaurantQueries queries = mode.equals("named")
                 ? new NamedRestaurantQueries() : new CriteriaRestaurantQueries();
 
+        int exitCode = 0;
         try {
             var config = DatabaseConfig.load();
             var dataSource = new MysqlDataSource();
@@ -45,7 +47,12 @@ public final class JpaMain {
             }
         } catch (IOException | PersistenceException failure) {
             LOG.log(Level.SEVERE, "Не удалось запустить приложение ресторана", failure);
-            System.exit(1);
+            exitCode = 1;
+        } finally {
+            AbandonedConnectionCleanupThread.checkedShutdown();
+        }
+        if (exitCode != 0) {
+            System.exit(exitCode);
         }
     }
 }

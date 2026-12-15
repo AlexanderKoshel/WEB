@@ -5,7 +5,8 @@ compiled/
 Thumbs.db
 
 # Условия и дополнительные материалы остаются только локально.
-materials/
+/materials/*
+!/materials/.gitkeep
 Task_1/*.doc
 Task_1/*.docx
 Task_1/*.zip

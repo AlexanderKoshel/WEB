@@ -1,3 +1,5 @@
+SET NAMES utf8mb4;
+
 INSERT INTO customers (id, name) VALUES
     (1, 'Анна Иванова'),
     (2, 'Максим Ковалёв');

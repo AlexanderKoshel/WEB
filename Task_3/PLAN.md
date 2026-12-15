@@ -34,6 +34,15 @@ docker compose logs -f mysql
 
 После сообщения `MySQL init process done. Ready for start up.` и следующего `ready for connections` нажать Ctrl+C для выхода из просмотра логов. Если база уже запускалась, дождаться `ready for connections` и ввести пароль, заданный при первом запуске. Docker сохраняет данные в томе `restaurant-data`.
 
+Если в уже созданной базе названия блюд и имена клиентов отображаются как `Ð“Ñ€...`, выполните в `Task_3`:
+
+```cmd
+docker compose cp sql/repair-seed-encoding.sql mysql:/tmp/repair-seed-encoding.sql
+docker compose exec mysql mysql --default-character-set=utf8mb4 -u restaurant_app -p restaurant -e "source /tmp/repair-seed-encoding.sql"
+```
+
+Введите пароль пользователя `restaurant_app`. Скрипт исправляет только искажённые демонстрационные имена и названия. Заказы остаются в базе. При первой инициализации `sql/seed.sql` уже устанавливает UTF-8.
+
 Для установленного MySQL создать базу `restaurant`, выдать пользователю права на неё и выполнить `sql/schema.sql`, затем `sql/seed.sql` в этой базе. При необходимости задать `DB_URL` и `DB_USER` в PowerShell. Переменные окружения имеют приоритет над файлом `part1/src/main/resources/database.properties`.
 
 В `Task_3` собрать и открыть первую часть:

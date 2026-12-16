@@ -1,0 +1,21 @@
+package restaurant.db;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+
+@FunctionalInterface
+public interface ConnectionProvider {
+    Lease borrow() throws SQLException;
+
+    interface Lease extends AutoCloseable {
+        Connection connection();
+
+        @Override
+        void close() throws SQLException;
+
+        static Lease closing(Connection connection) {
+            // TODO: создать Lease, который закрывает переданное соединение.
+            throw new UnsupportedOperationException();
+        }
+    }
+}

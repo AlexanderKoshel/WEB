@@ -1,0 +1,9 @@
+package restaurant;
+
+import java.io.IOException;
+
+public final class JdbcMain {
+    public static void main(String[] args) throws IOException {
+        // TODO: загрузить настройки, создать JdbcConnector и запустить консоль.
+    }
+}

@@ -22,11 +22,11 @@ public final class PoolMain {
         try {
             if ("custom".equals(args[0])) {
                 try (var pool = new MyConnectionPool(config, CAPACITY, WAIT_MILLIS)) {
-                    new RestaurantConsole(pool).run("MyConnectionPool");
+                    new RestaurantConsole(pool).run("MyConnectionPool", new PoolDemo(pool));
                 }
             } else {
                 try (var pool = new DataSource(config, CAPACITY, WAIT_MILLIS)) {
-                    new RestaurantConsole(pool).run("HikariCP");
+                    new RestaurantConsole(pool).run("HikariCP", new PoolDemo(pool));
                 }
             }
         } catch (RuntimeException failure) {

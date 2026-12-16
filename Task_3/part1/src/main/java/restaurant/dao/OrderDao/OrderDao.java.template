@@ -1,0 +1,38 @@
+package restaurant.dao;
+
+import restaurant.db.ConnectionProvider;
+import restaurant.model.Order;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Map;
+
+public final class OrderDao {
+    public OrderDao(ConnectionProvider connections) {
+        // TODO: сохранить поставщик соединений.
+    }
+
+    public List<Order> customerOrders(int customerId) throws SQLException {
+        // TODO: выполнить параметризованный запрос истории клиента.
+        throw new UnsupportedOperationException();
+    }
+
+    public List<Order> confirmedOrders() throws SQLException {
+        // TODO: выбрать подтверждённые заказы с позициями.
+        throw new UnsupportedOperationException();
+    }
+
+    public long place(int customerId, Map<Integer, Integer> items) throws SQLException {
+        // TODO: записать заказ и позиции в одной транзакции.
+        throw new UnsupportedOperationException();
+    }
+
+    public boolean confirm(long orderId) throws SQLException {
+        // TODO: подтвердить заказ и выставить счёт в одной транзакции.
+        throw new UnsupportedOperationException();
+    }
+
+    public boolean pay(long orderId) throws SQLException {
+        // TODO: зарегистрировать оплату существующего неоплаченного счёта.
+        throw new UnsupportedOperationException();
+    }
+}

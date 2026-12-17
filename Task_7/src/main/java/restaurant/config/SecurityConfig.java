@@ -7,7 +7,7 @@ public class SecurityConfig {
   http.securityMatcher("/api/**").csrf(csrf->csrf.disable()).cors(Customizer.withDefaults()).sessionManagement(s->s.sessionCreationPolicy(org.springframework.security.config.http.SessionCreationPolicy.STATELESS)).authorizeHttpRequests(a->a.anyRequest().authenticated()).oauth2ResourceServer(o->o.jwt(Customizer.withDefaults()));return http.build();
  }
  @Bean @org.springframework.core.annotation.Order(2) SecurityFilterChain pages(HttpSecurity http)throws Exception{
-  http.authorizeHttpRequests(a->a.requestMatchers("/home","/","/style.css","/error").permitAll().anyRequest().denyAll());return http.build();
+  http.authorizeHttpRequests(a->a.requestMatchers("/home","/","/style.css","/error").permitAll().anyRequest().authenticated()).oauth2ResourceServer(o->o.jwt(Customizer.withDefaults()));return http.build();
  }
  @Bean CorsConfigurationSource corsConfigurationSource(){
   var c=new CorsConfiguration();c.setAllowedOrigins(List.of("http://localhost:4200"));c.setAllowedMethods(List.of("GET","POST","PUT","DELETE","OPTIONS"));c.setAllowedHeaders(List.of("Authorization","Content-Type"));

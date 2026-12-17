@@ -27,6 +27,8 @@ public class MenuItem {
     private BigDecimal price;
 
     protected MenuItem() {}
+    public MenuItem(String name,BigDecimal price){update(name,price);}
+    public void update(String name,BigDecimal price){this.name=name;this.price=price;}
 
     public int id() {
         return id;

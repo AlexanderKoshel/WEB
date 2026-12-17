@@ -27,12 +27,8 @@ public final class RestaurantConsole {
     }
 
     public void run(String mode) {
-        run(mode, null);
-    }
-
-    public void run(String mode, Runnable poolDemo) {
         System.out.println("Ресторан · " + mode);
-        System.out.print("""
+        System.out.println("""
                 1. Меню
                 2. Заказы клиента
                 3. Подтверждённые заказы
@@ -40,19 +36,12 @@ public final class RestaurantConsole {
                 5. Подтвердить заказ и выставить счёт
                 6. Оплатить счёт
                 7. Список клиентов
+                0. Выход
                 """);
-        if (poolDemo != null) {
-            System.out.println("8. Проверить пул соединений");
-        }
-        System.out.println("0. Выход\n");
 
         while (true) {
             try {
                 String action = read("Действие: ");
-                if ("8".equals(action) && poolDemo != null) {
-                    poolDemo.run();
-                    continue;
-                }
                 switch (action) {
                     case "0" -> { return; }
                     case "1" -> showMenu();
@@ -63,8 +52,7 @@ public final class RestaurantConsole {
                     case "6" -> payOrder();
                     case "7" -> catalog.customers().forEach(
                             customer -> System.out.printf("%d. %s%n", customer.id(), customer.name()));
-                    default -> System.out.println("Введите номер действия от 0 до "
-                            + (poolDemo == null ? 7 : 8) + ".");
+                    default -> System.out.println("Введите номер действия от 0 до 7.");
                 }
             } catch (NoSuchElementException endOfInput) {
                 return;

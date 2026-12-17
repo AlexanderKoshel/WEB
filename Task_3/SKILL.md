@@ -63,7 +63,7 @@ description: Лабораторная WEB 3, вариант 10. Консольн
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** читается `DatabaseConfig`. Переменные `DB_URL`, `DB_USER` и `DB_PASSWORD` переопределяют значения.
 
-### ФАЙЛ: `part1/src/main/java/restaurant/JdbcMain/JdbcMain.java`
+### ФАЙЛ: `part1/src/main/java/restaurant/JdbcMain.java`
 
 **КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** запускает консоль режима прямого JDBC.
 
@@ -71,7 +71,7 @@ description: Лабораторная WEB 3, вариант 10. Консольн
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** `DatabaseConfig`, `JdbcConnector`, `RestaurantConsole`.
 
-### ФАЙЛ: `part1/src/main/java/restaurant/RestaurantConsole/RestaurantConsole.java`
+### ФАЙЛ: `part1/src/main/java/restaurant/RestaurantConsole.java`
 
 **КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** читает действия пользователя, разбирает позиции заказа, печатает результаты и обрабатывает ошибки DAO.
 
@@ -79,7 +79,7 @@ description: Лабораторная WEB 3, вариант 10. Консольн
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** создаёт `CatalogDao` и `OrderDao` с одним поставщиком подключений.
 
-### ФАЙЛ: `part1/src/main/java/restaurant/db/ConnectionProvider/ConnectionProvider.java`
+### ФАЙЛ: `part1/src/main/java/restaurant/db/ConnectionProvider.java`
 
 **КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** определяет контракт выдачи подключения и его освобождения через `AutoCloseable`.
 
@@ -87,7 +87,7 @@ description: Лабораторная WEB 3, вариант 10. Консольн
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** общий контракт DAO и реализаций `JdbcConnector`, `MyConnectionPool` и `DataSource`.
 
-### ФАЙЛ: `part1/src/main/java/restaurant/db/DatabaseConfig/DatabaseConfig.java`
+### ФАЙЛ: `part1/src/main/java/restaurant/db/DatabaseConfig.java`
 
 **КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** загружает параметры из ресурса и окружения.
 
@@ -95,7 +95,7 @@ description: Лабораторная WEB 3, вариант 10. Консольн
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** читает `database.properties`, передаёт параметры `JdbcConnector`, `MyConnectionPool` и `DataSource`.
 
-### ФАЙЛ: `part1/src/main/java/restaurant/db/JdbcConnector/JdbcConnector.java`
+### ФАЙЛ: `part1/src/main/java/restaurant/db/JdbcConnector.java`
 
 **КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** открывает новое JDBC-подключение при каждом обращении.
 
@@ -103,7 +103,7 @@ description: Лабораторная WEB 3, вариант 10. Консольн
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** `DatabaseConfig`, `ConnectionProvider` и MySQL Connector/J.
 
-### ФАЙЛ: `part1/src/main/java/restaurant/dao/CatalogDao/CatalogDao.java`
+### ФАЙЛ: `part1/src/main/java/restaurant/dao/CatalogDao.java`
 
 **КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** читает список блюд и клиентов.
 
@@ -111,7 +111,7 @@ description: Лабораторная WEB 3, вариант 10. Консольн
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** `ConnectionProvider`, таблицы `menu_items` и `customers`, консоль.
 
-### ФАЙЛ: `part1/src/main/java/restaurant/dao/OrderDao/OrderDao.java`
+### ФАЙЛ: `part1/src/main/java/restaurant/dao/OrderDao.java`
 
 **КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** читает заказы клиента и подтверждённые заказы, создаёт заказ с позициями, подтверждает, выставляет счёт и регистрирует оплату.
 
@@ -119,77 +119,13 @@ description: Лабораторная WEB 3, вариант 10. Консольн
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** использует `ConnectionProvider` и схему SQL, возвращает `Order` консоли. Создание заказа и выставление счёта используют отдельные транзакции.
 
-### ФАЙЛ: `part1/src/main/java/restaurant/model/Order/Order.java`
+### ФАЙЛ: `part1/src/main/java/restaurant/model/Order.java`
 
 **КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** хранит детали, состав и даты заказа, вычисляет сумму и статус.
 
 **КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Java `Stream.map()`, `Stream.reduce()`, `BigDecimal.multiply()`, `BigDecimal.add()`.
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** создаётся `OrderDao`, выводится `RestaurantConsole`.
-
-### ФАЙЛ: `part1/src/main/java/restaurant/JdbcMain/JdbcMain.java.template`
-
-**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** учебная заготовка для `JdbcMain.java` с сигнатурами и заданиями TODO.
-
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** заготовка иллюстрирует контракт класса.
-
-**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** лежит рядом с рабочим `JdbcMain.java`. Maven компилирует файлы с расширением `.java`.
-
-### ФАЙЛ: `part1/src/main/java/restaurant/RestaurantConsole/RestaurantConsole.java.template`
-
-**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** учебная заготовка для `RestaurantConsole.java` с сигнатурами и заданиями TODO.
-
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** заготовка иллюстрирует контракт класса.
-
-**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** лежит рядом с рабочим `RestaurantConsole.java`. Maven компилирует файлы с расширением `.java`.
-
-### ФАЙЛ: `part1/src/main/java/restaurant/dao/CatalogDao/CatalogDao.java.template`
-
-**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** учебная заготовка для `CatalogDao.java` с сигнатурами и заданиями TODO.
-
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** заготовка иллюстрирует контракт класса.
-
-**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** лежит рядом с рабочим `CatalogDao.java`. Maven компилирует файлы с расширением `.java`.
-
-### ФАЙЛ: `part1/src/main/java/restaurant/dao/OrderDao/OrderDao.java.template`
-
-**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** учебная заготовка для `OrderDao.java` с сигнатурами и заданиями TODO.
-
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** заготовка иллюстрирует контракт класса.
-
-**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** лежит рядом с рабочим `OrderDao.java`. Maven компилирует файлы с расширением `.java`.
-
-### ФАЙЛ: `part1/src/main/java/restaurant/db/ConnectionProvider/ConnectionProvider.java.template`
-
-**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** учебная заготовка для `ConnectionProvider.java` с сигнатурами и заданиями TODO.
-
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** заготовка иллюстрирует контракт класса.
-
-**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** лежит рядом с рабочим `ConnectionProvider.java`. Maven компилирует файлы с расширением `.java`.
-
-### ФАЙЛ: `part1/src/main/java/restaurant/db/DatabaseConfig/DatabaseConfig.java.template`
-
-**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** учебная заготовка для `DatabaseConfig.java` с сигнатурами и заданиями TODO.
-
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** заготовка иллюстрирует контракт класса.
-
-**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** лежит рядом с рабочим `DatabaseConfig.java`. Maven компилирует файлы с расширением `.java`.
-
-### ФАЙЛ: `part1/src/main/java/restaurant/db/JdbcConnector/JdbcConnector.java.template`
-
-**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** учебная заготовка для `JdbcConnector.java` с сигнатурами и заданиями TODO.
-
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** заготовка иллюстрирует контракт класса.
-
-**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** лежит рядом с рабочим `JdbcConnector.java`. Maven компилирует файлы с расширением `.java`.
-
-### ФАЙЛ: `part1/src/main/java/restaurant/model/Order/Order.java.template`
-
-**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** учебная заготовка для `Order.java` с сигнатурами и заданиями TODO.
-
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** заготовка иллюстрирует контракт класса.
-
-**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** лежит рядом с рабочим `Order.java`. Maven компилирует файлы с расширением `.java`.
 
 ### ФАЙЛ: `part2/pom.xml`
 
@@ -198,14 +134,6 @@ description: Лабораторная WEB 3, вариант 10. Консольн
 **КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** декларативная конфигурация Maven и Exec Maven Plugin.
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** родительский `pom.xml`, артефакт `restaurant-part1`, точка входа `PoolMain`.
-
-### ФАЙЛ: `part2/src/main/java/restaurant/pool/PoolDemo.java`
-
-**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** запускает четыре параллельных запроса на чтение, проверяет тайм-аут пятой выдачи и повторное получение возвращённого соединения.
-
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** `Executors.newFixedThreadPool()`, `invokeAll()`, `Future.get()`, JDBC `executeQuery()`.
-
-**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** запускается из пункта 8 в `RestaurantConsole` и использует выбранный в `PoolMain` поставщик соединений.
 
 ### ФАЙЛ: `part2/src/main/java/restaurant/pool/PoolMain.java`
 

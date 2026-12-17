@@ -3,7 +3,9 @@ package restaurant.pool;
 import restaurant.db.ConnectionProvider;
 import restaurant.db.DatabaseConfig;
 
+import java.io.PrintStream;
 import java.lang.reflect.Proxy;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.Driver;
 import java.sql.DriverManager;
@@ -33,10 +35,13 @@ public final class PoolCheck {
             new DatabaseConfig("jdbc:pool-check:errors", "", "");
 
     public static void main(String[] args) {
-        for (var handler : Logger.getLogger("").getHandlers()) {
-            handler.setLevel(Level.WARNING);
-        }
+        System.setOut(new PrintStream(System.out, true, StandardCharsets.UTF_8));
+        System.setErr(new PrintStream(System.err, true, StandardCharsets.UTF_8));
         try {
+            for (var handler : Logger.getLogger("").getHandlers()) {
+                handler.setEncoding(StandardCharsets.UTF_8.name());
+                handler.setLevel(Level.WARNING);
+            }
             var database = DatabaseConfig.load();
             try (var custom = new MyConnectionPool(database, THREADS, WAIT_MILLIS)) {
                 checkConcurrentQueries("MyConnectionPool", custom);

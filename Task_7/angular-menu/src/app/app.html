@@ -1,0 +1,8 @@
+<main class="container py-4">
+<header class="p-4 mb-4 rounded-3 bg-body-tertiary"><h1>Меню ресторана</h1>
+@if (!auth.token()) {
+<label for="clientId">Google OAuth Client ID</label><input id="clientId" class="form-control" [(ngModel)]="clientId"><button class="btn btn-primary my-2" (click)="login(googleButton)">Подготовить вход Google</button><div #googleButton></div>
+} @else {<button class="btn btn-outline-secondary" (click)="logout()">Выйти</button>}
+<p aria-live="polite">{{error()}}</p></header>
+@if(auth.token()){<router-outlet />}
+</main>

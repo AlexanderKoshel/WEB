@@ -20,6 +20,7 @@ public final class CatalogDao {
     public record Customer(int id, String name) {}
 
     public List<MenuItem> menu() throws SQLException {
+        org.slf4j.LoggerFactory.getLogger(CatalogDao.class).info("DB operation: menu");
         var items = new ArrayList<MenuItem>();
         try (var lease = connections.borrow();
              var statement = lease.connection().prepareStatement(SELECT_MENU);
@@ -32,6 +33,7 @@ public final class CatalogDao {
     }
 
     public List<Customer> customers() throws SQLException {
+        org.slf4j.LoggerFactory.getLogger(CatalogDao.class).info("DB operation: customers");
         var customers = new ArrayList<Customer>();
         try (var lease = connections.borrow();
              var statement = lease.connection().prepareStatement(SELECT_CUSTOMERS);

@@ -46,10 +46,12 @@ public final class OrderDao {
     }
 
     public List<Order> customerOrders(int customerId) throws SQLException {
+        org.slf4j.LoggerFactory.getLogger(OrderDao.class).info("DB operation: customerOrders");
         return find(SELECT_CUSTOMER_ORDERS, customerId);
     }
 
     public List<Order> confirmedOrders() throws SQLException {
+        org.slf4j.LoggerFactory.getLogger(OrderDao.class).info("DB operation: confirmedOrders");
         return find(SELECT_CONFIRMED_ORDERS, null);
     }
 
@@ -83,6 +85,7 @@ public final class OrderDao {
     }
 
     public long place(int customerId, Map<Integer, Integer> items) throws SQLException {
+        org.slf4j.LoggerFactory.getLogger(OrderDao.class).info("DB operation: place");
         if (items.isEmpty()) {
             throw new IllegalArgumentException("Добавьте хотя бы одно блюдо.");
         }
@@ -113,6 +116,7 @@ public final class OrderDao {
     }
 
     public boolean confirm(long orderId) throws SQLException {
+        org.slf4j.LoggerFactory.getLogger(OrderDao.class).info("DB operation: confirm");
         return inTransaction(connection -> {
             if (updateOrder(connection, CONFIRM_ORDER, orderId) == 0) {
                 return false;
@@ -123,6 +127,7 @@ public final class OrderDao {
     }
 
     public boolean pay(long orderId) throws SQLException {
+        org.slf4j.LoggerFactory.getLogger(OrderDao.class).info("DB operation: pay");
         try (var lease = connections.borrow()) {
             return updateOrder(lease.connection(), PAY_INVOICE, orderId) == 1;
         }

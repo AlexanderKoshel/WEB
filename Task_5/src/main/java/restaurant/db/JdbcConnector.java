@@ -12,6 +12,7 @@ public final class JdbcConnector implements ConnectionProvider {
 
     @Override
     public Lease borrow() throws SQLException {
+        org.slf4j.LoggerFactory.getLogger(JdbcConnector.class).info("DB connection requested");
         return Lease.closing(DriverManager.getConnection(config.url(), config.user(), config.password()));
     }
 }

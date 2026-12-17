@@ -1,11 +1,11 @@
-# lab5_1: ресторан, вариант 10
+# lab5_2: ресторан, вариант 10
 
 Вариант 10, ресторан. База DAO/JDBC: main 419d2216898b31ae3b53d798041cd1d29010180d, Task_3/part1; schema и seed оттуда.
 Java 17, Maven, Jetty 11, Thymeleaf 3.1, MySQL 8.4. Архитектура WAR: Dispatcher -> Command -> DAO -> JDBC -> MySQL -> Thymeleaf.
 PowerShell из каталога задания: `$env:DB_PASSWORD="password"; docker compose up -d; mvn clean verify; mvn jetty:run`. Открыть http://localhost:8080/restaurant/app/.
 Проверка: список меню и клиентов; оформить заказ из нескольких блюд, история клиента, подтверждение (выставление счета), список подтверждённых, оплата; повторная оплата не меняет данные. Новый сеанс при сохранённых cookies увеличивает счётчик. Проверить ошибку при отключённой БД.
 Сборка и живой запуск не проверены в облаке: Maven, JDK-компилятор и Docker недоступны.
-Часть 1: маршрутизация, команды, DAO, сессия и cookies.
+Часть 2: главная страница, CSS, SLF4J/Logback, обработка ошибок.
 
 ## Файлы
 
@@ -69,7 +69,7 @@ PowerShell из каталога задания: `$env:DB_PASSWORD="password"; d
 
 **КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** Слой доступа к данным: CatalogDao.
 
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Java; конкретные вызовы перечислены ниже по исходному коду. add, borrow, connection, executeQuery, getBigDecimal, getInt, getString, next, prepareStatement
+**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Java; конкретные вызовы перечислены ниже по исходному коду. add, borrow, connection, executeQuery, getBigDecimal, getInt, getLogger, getString, info, next, prepareStatement
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** restaurant.db.ConnectionProvider; java.math.BigDecimal; java.sql.SQLException; java.util.ArrayList; java.util.List
 
@@ -77,7 +77,7 @@ PowerShell из каталога задания: `$env:DB_PASSWORD="password"; d
 
 **КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** Слой доступа к данным: OrderDao.
 
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Java; конкретные вызовы перечислены ниже по исходному коду. Line, add, addSuppressed, borrow, commit, connection, entrySet, executeQuery, executeUpdate, getBigDecimal, getGeneratedKeys, getInt, getKey, getLong, getString, getTimestamp, getValue, id, isEmpty, lines, next, prepareStatement, rollback, run, setAutoCommit, setInt, setLong
+**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Java; конкретные вызовы перечислены ниже по исходному коду. Line, add, addSuppressed, borrow, commit, connection, entrySet, executeQuery, executeUpdate, getBigDecimal, getGeneratedKeys, getInt, getKey, getLogger, getLong, getString, getTimestamp, getValue, id, info, isEmpty, lines, next, prepareStatement, rollback, run, setAutoCommit, setInt, setLong
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** restaurant.db.ConnectionProvider; restaurant.model.Order; java.sql.Connection; java.sql.ResultSet; java.sql.SQLException; java.sql.Statement; java.util.ArrayList; java.util.List; java.util.Map
 
@@ -101,7 +101,7 @@ PowerShell из каталога задания: `$env:DB_PASSWORD="password"; d
 
 **КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** Компонент проекта JdbcConnector.
 
-**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Java; конкретные вызовы перечислены ниже по исходному коду. closing, getConnection, password, url, user
+**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Java; конкретные вызовы перечислены ниже по исходному коду. closing, getConnection, getLogger, info, password, url, user
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** java.sql.DriverManager; java.sql.SQLException
 
@@ -190,6 +190,14 @@ PowerShell из каталога задания: `$env:DB_PASSWORD="password"; d
 **КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** Компонент проекта database.
 
 **КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Конфигурация, вызовов нет. 
+
+**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** Используется в качестве ресурса/конфигурации соответствующего модуля; порядок запуска в PLAN.md.
+
+### ФАЙЛ: `src/main/resources/logback.xml`
+
+**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** Компонент проекта logback.
+
+**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Декларативная конфигурация XML, вызовов нет. 
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** Используется в качестве ресурса/конфигурации соответствующего модуля; порядок запуска в PLAN.md.
 

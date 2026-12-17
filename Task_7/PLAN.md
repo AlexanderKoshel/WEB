@@ -2,4 +2,4 @@
 Контроллер -> сервис -> JpaRepository -> MySQL. Транзакции на сервисе; блокировка заказа при подтверждении/оплате. DTO для просмотра вне транзакции.
 PowerShell в Task_7: `$env:DB_PASSWORD="password"; docker compose up -d; mvn clean verify; mvn spring-boot:run`. URL http://localhost:8082/DemoSpring/home. Проверить меню, клиентов, оформление нескольких позиций, подтверждение, оплату, историю.
 Ограничение проверки: в облаке нет Maven, javac и Docker, полноценный запуск не выполнен.
-Часть 1: Spring MVC, сервисы, JPA-репозитории, Thymeleaf.
+Часть 2: фильтр @Slf4j @Component @Order(1), сортировка и пагинация списков, SessionLocaleResolver, сообщения ru/en/de. Проверка: /menu?page=0&size=2, следующая страница; /home?lang=en или de, переход на другие страницы; журнал HTTP.

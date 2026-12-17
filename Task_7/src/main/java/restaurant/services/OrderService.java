@@ -12,8 +12,8 @@ public class OrderService {
   var total=entries.stream().map(l->l.price().multiply(BigDecimal.valueOf(l.quantity()))).reduce(BigDecimal.ZERO,BigDecimal::add);
   return new OrderView(o.id(),o.customer().name(),o.createdAt(),o.confirmedAt()!=null,o.invoice()!=null&&o.invoice().paidAt()!=null,entries,total);
  }
- @Transactional(readOnly=true) public List<OrderView> history(int customer){return orders.findByCustomer_IdOrderById(customer).stream().map(this::view).toList();}
- @Transactional(readOnly=true) public List<OrderView> confirmed(){return orders.findByConfirmedAtIsNotNullOrderById().stream().map(this::view).toList();}
+ @Transactional(readOnly=true) public org.springframework.data.domain.Page<OrderView> history(int customer,org.springframework.data.domain.Pageable page){return orders.findByCustomer_Id(customer,page).map(this::view);}
+ @Transactional(readOnly=true) public org.springframework.data.domain.Page<OrderView> confirmed(org.springframework.data.domain.Pageable page){return orders.findByConfirmedAtIsNotNull(page).map(this::view);}
  @Transactional public long place(int customer,Map<Integer,Integer> items){
   if(items.isEmpty()||items.values().stream().anyMatch(n->n<=0||n>1000))throw new IllegalArgumentException("Invalid quantities");
   var order=orders.saveAndFlush(new RestaurantOrder(customers.findById(customer).orElseThrow(),LocalDateTime.now()));

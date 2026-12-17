@@ -1,4 +1,4 @@
-# lab6_1: ресторан, вариант 10
+# lab6_2: ресторан, вариант 10
 
 Вариант 10, ресторан. База DAO/JDBC: main 419d2216898b31ae3b53d798041cd1d29010180d, Task_3/part1; schema и seed оттуда.
 Java 17, Maven, Jetty 11, Thymeleaf 3.1, MySQL 8.4. Архитектура WAR: Dispatcher -> Command -> DAO -> JDBC -> MySQL -> Thymeleaf.
@@ -6,7 +6,7 @@ PowerShell из каталога задания: `$env:DB_PASSWORD="password"; d
 Проверка: список меню и клиентов; оформить заказ из нескольких блюд, история клиента, подтверждение (выставление счета), список подтверждённых, оплата; повторная оплата не меняет данные. Новый сеанс при сохранённых cookies увеличивает счётчик. Проверить ошибку при отключённой БД.
 Сборка и живой запуск не проверены в облаке: Maven, JDK-компилятор и Docker недоступны.
 Лабораторная 6: таблица users, PBKDF2-HMAC-SHA256 с солью, USER при регистрации, смена ID сессии, logout, CSRF. Для существующего тома: `Get-Content sql/users.sql | docker compose exec -T mysql sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -u restaurant_app restaurant'`. После регистрации администратора повысить роль только вручную SQL: UPDATE users SET role='ADMIN' WHERE login='admin'; GUEST аналогично. Не принимать роль из формы. Проверка: регистрация, дубликат, неверный пароль, успешный вход, выход.
-Часть 1: страницы регистрации, входа, home, 403; фильтры добавляются в части 2.
+Часть 2: фильтры в web.xml по порядку. GUEST: главная, меню, вход/регистрация; USER: заказ, история, оплата; ADMIN: все операции, включая клиентов и подтверждение. Учебная модель: USER — оператор заказов, выбирает клиента из справочника; персональная принадлежность заказов аккаунтам не предусмотрена. Проверить редирект на login без сессии, 403 для USER при /confirm, доступ ADMIN. В журнале запросы, регистрация, вход, выход, запреты и исключения.
 
 ## Файлы
 
@@ -233,6 +233,38 @@ PowerShell из каталога задания: `$env:DB_PASSWORD="password"; d
 **КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Java; конкретные вызовы перечислены ниже по исходному коду. equals, getContextPath, getLogger, getMethod, getParameter, info, register, sendRedirect, setVariable
 
 **ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** restaurant.web.Command;import restaurant.auth.UserDao; jakarta.servlet.http.*;import org.thymeleaf.context.WebContext;import org.slf4j.*
+
+### ФАЙЛ: `src/main/java/restaurant/web/filter/AuthenticationFilter.java`
+
+**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** Фильтр обработки запроса: AuthenticationFilter.
+
+**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Java; конкретные вызовы перечислены ниже по исходному коду. contains, doFilter, getAttribute, getContextPath, getPathInfo, getSession, of, sendRedirect
+
+**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** jakarta.servlet.*;import jakarta.servlet.http.*;import java.io.IOException;import java.util.Set
+
+### ФАЙЛ: `src/main/java/restaurant/web/filter/AuthorizationFilter.java`
+
+**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** Фильтр обработки запроса: AuthorizationFilter.
+
+**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Java; конкретные вызовы перечислены ниже по исходному коду. contains, doFilter, equals, getAttribute, getContextPath, getLogger, getPathInfo, getSession, of, role, sendRedirect, warn
+
+**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** jakarta.servlet.*;import jakarta.servlet.http.*;import java.io.IOException;import java.util.Set;import restaurant.auth.UserDao.User;import org.slf4j.*
+
+### ФАЙЛ: `src/main/java/restaurant/web/filter/CharacterEncodingFilter.java`
+
+**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** Фильтр обработки запроса: CharacterEncodingFilter.
+
+**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Java; конкретные вызовы перечислены ниже по исходному коду. doFilter, setCharacterEncoding
+
+**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** jakarta.servlet.*;import java.io.IOException
+
+### ФАЙЛ: `src/main/java/restaurant/web/filter/LoggingFilter.java`
+
+**КАКИЕ ФУНКЦИИ ВЫПОЛНЯЕТ:** Фильтр обработки запроса: LoggingFilter.
+
+**КАКИЕ ИСПОЛЬЗУЕТ МЕТОДЫ БИБЛИОТЕКИ:** Java; конкретные вызовы перечислены ниже по исходному коду. doFilter, getAttribute, getLogger, getMethod, getRemoteAddr, getRequestURI, getSession, info, login, now
+
+**ЗАВИСИМОСТИ И ВЗАИМОДЕЙСТВИЯ С ДРУГИМИ ФАЙЛАМИ:** jakarta.servlet.*;import jakarta.servlet.http.*;import java.io.IOException;import org.slf4j.*;import restaurant.auth.UserDao.User
 
 ### ФАЙЛ: `src/main/resources/database.properties`
 
